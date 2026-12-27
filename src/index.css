@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-robo: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Hide scrollbar bars while preserving smooth scrolling */
+.slim-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.slim-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Pure CSS syntax highlighting tokens tuned for crisp Light & Dark contrast */
+.tok-kw {
+  color: #1d4ed8;
+  font-weight: 500;
+}
+.dark .tok-kw {
+  color: #60a5fa;
+}
+
+.tok-str {
+  color: #047857;
+}
+.dark .tok-str {
+  color: #34d399;
+}
+
+.tok-num {
+  color: #b45309;
+}
+.dark .tok-num {
+  color: #fbbf24;
+}
+
+.tok-com {
+  color: #64748b;
+  font-style: italic;
+}
+.dark .tok-com {
+  color: #94a3b8;
+}
+
+.tok-fn {
+  color: #4338ca;
+}
+.dark .tok-fn {
+  color: #a5b4fc;
+}
+
+.tok-type {
+  color: #0f766e;
+}
+.dark .tok-type {
+  color: #2dd4bf;
+}
+
+.tok-tag {
+  color: #be123c;
+}
+.dark .tok-tag {
+  color: #fb7185;
+}
+
+.tok-attr {
+  color: #6d28d9;
+}
+.dark .tok-attr {
+  color: #c4b5fd;
+}
+
+.tok-key {
+  color: #0369a1;
+}
+.dark .tok-key {
+  color: #38bdf8;
+}
+
+@keyframes rz-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rz-placeholder-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rz-caret-blink {
+  0%,
+  48% {
+    opacity: 0.9;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.rz-enter {
+  animation: rz-fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rz-enter-delay-1 {
+  animation-delay: 60ms;
+}
+
+.rz-enter-delay-2 {
+  animation-delay: 130ms;
+}
+
+.rz-enter-delay-3 {
+  animation-delay: 200ms;
+}
+
+.rz-placeholder-swap {
+  animation: rz-placeholder-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rz-typing-phrase {
+  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rz-caret {
+  animation: rz-caret-blink 0.95s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rz-enter,
+  .rz-placeholder-swap,
+  .rz-caret {
+    animation: none;
+  }
+
+  .rz-typing-phrase {
+    transition: none;
+  }
+}

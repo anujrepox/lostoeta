@@ -1,0 +1,6 @@
+{
+  "name": "RepoZip",
+  "description": "Paste any public repository URL to browse files, preview code, download individual files, or grab the entire repository or selected folders as a ZIP archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
